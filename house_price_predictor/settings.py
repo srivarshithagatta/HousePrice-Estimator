@@ -166,15 +166,19 @@ DEBUG = os.getenv('DJANGO_DEBUG', '1') == '1'
 if not DEBUG and SECRET_KEY == 'django-insecure-local-development-key':
     raise ValueError("Set a secure DJANGO_SECRET_KEY in production environment.")
 
+# ALLOWED_HOSTS = [
+#     host.strip()
+#     for host in os.getenv(
+#         'DJANGO_ALLOWED_HOSTS',
+#         '127.0.0.1,localhost'
+#     ).split(',')
+#     if host.strip()
+# ]
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv(
-        'DJANGO_ALLOWED_HOSTS',
-        '127.0.0.1,localhost'
-    ).split(',')
-    if host.strip()
+    'houseprice-estimator.onrender.com',
+    '127.0.0.1',
+    'localhost',
 ]
-
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
