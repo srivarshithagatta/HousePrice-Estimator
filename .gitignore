@@ -16,3 +16,4 @@ worst_predictions.csv
 venv/
 __pycache__/
 *.pyc
+staticfiles/
