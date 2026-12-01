@@ -179,7 +179,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         'CSRF_TRUSTED_ORIGINS',
-        ''
+        'https://houseprice-estimator.onrender.com'
     ).split(',')
     if origin.strip()
 ]
