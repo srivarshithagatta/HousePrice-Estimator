@@ -1,0 +1,186 @@
+
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue with Google | House Price Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #edf2ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75, transparent 40%),
+                radial-gradient(ellipse at 90% 85%, #40275f, transparent 38%),
+                #0b1224;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 42px 35px;
+            text-align: center;
+            background: rgba(21, 32, 57, 0.97);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #536dfe, #9865ef);
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 29px;
+            color: white;
+            margin: 0 0 14px;
+        }
+
+        .subtitle {
+            color: #a5b3ce;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .google-info {
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.09);
+            color: #dce5fa;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .google-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: white;
+            color: #4285F4;
+            font-weight: 800;
+        }
+
+        .continue-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(112,100,255,0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 23px;
+            color: #a99aff;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .footer {
+            color: #7786a4;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 32px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="icon">⌂</div>
+
+        <h1>Continue with Google</h1>
+
+        <p class="subtitle">
+            You are one step away from accessing your
+            House Price Predictor account.
+        </p>
+
+        <div class="google-info">
+            <span class="google-letter">G</span>
+            You are about to sign in using your Google account.
+            Continue to securely authenticate your account.
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="continue-button">
+                Continue with Google →
+            </button>
+        </form>
+
+        <a href="{% url 'login' %}" class="back-link">
+            ← Back to Login
+        </a>
+
+        <div class="footer">
+            Indian House Price Estimator
+            <br>
+            Secure Google Authentication
+        </div>
+
+    </main>
+
+</body>
+</html>

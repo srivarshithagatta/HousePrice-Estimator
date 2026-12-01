@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | House Price Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #edf2ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75, transparent 40%),
+                radial-gradient(ellipse at 90% 85%, #40275f, transparent 38%),
+                #0b1224;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: rgba(21,32,57,0.95);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #536dfe, #9865ef);
+            font-size: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 29px;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9eacc8;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #dce5fa;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #354361;
+            border-radius: 10px;
+            background: #101b32;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8b78ff;
+            box-shadow: 0 0 0 3px rgba(139,120,255,0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 23px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(112,100,255,0.25);
+        }
+
+        .messages, .errors {
+            color: #ffaaaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 23px 0;
+            color: #8291ad;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #354361;
+        }
+
+        .google-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            border: 1px solid #52617d;
+            border-radius: 10px;
+            color: #edf2ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .google-button:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: #8b78ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9eacc8;
+            font-size: 13px;
+        }
+
+        a {
+            color: #a99aff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">⌂</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to your House Price Predictor account
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <label for="{{ form.email.id_for_label }}">
+                Email Address
+            </label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label for="{{ form.password.id_for_label }}">
+                Password
+            </label>
+            {{ form.password }}
+            {{ form.password.errors }}
+
+            <button type="submit">
+                Login to Account →
+            </button>
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <a class="google-button" href="{% url 'google_login' %}">
+            <span>G</span>
+            Continue with Google
+        </a>
+
+        <p class="footer">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Create Account</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

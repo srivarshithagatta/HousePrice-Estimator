@@ -1,0 +1,36 @@
+{
+  "selected_model": "Linear Regression",
+  "models_used": [
+    "Linear Regression"
+  ],
+  "records_after_cleaning": 60333,
+  "training_records": 48266,
+  "testing_records": 12067,
+  "split": "80% train / 20% test",
+  "random_state": 42,
+  "target": "advertised total property price in Indian Rupees (INR)",
+  "test_r2": 0.670761216868377,
+  "test_r2_raw": 0.6650541089355435,
+  "test_r2_clipped": 0.670761216868377,
+  "baseline_r2": -3.1339013402131854e-05,
+  "test_mae_inr": 3251262.7315376797,
+  "test_rmse_inr": 5184756.996852546,
+  "negative_raw_predictions": 415,
+  "feature_columns": [
+    "bhk",
+    "area_sqft",
+    "bathrooms",
+    "balconies",
+    "floor_number",
+    "total_floors",
+    "parking_spaces",
+    "location",
+    "status",
+    "transaction",
+    "furnishing",
+    "facing",
+    "overlooking",
+    "ownership"
+  ],
+  "training_seconds": 8.41
+}

@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Prediction History | House Price Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            color: #edf2ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75, transparent 40%),
+                radial-gradient(ellipse at 90% 85%, #40275f, transparent 38%),
+                #0b1224;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 17px 22px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(14px);
+        }
+
+        .welcome {
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #dce6ff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 13px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .logout-button {
+            background: #ef476f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(125deg, #244b9b, #6543a5);
+            margin-bottom: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            color: #e0e8ff;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .table-card {
+            background: rgba(21,32,57,0.96);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .table-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            margin: 0 0 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 11px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            background: #293e70;
+            color: #e9edff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,0.04);
+        }
+
+        .price {
+            color: #86efac;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            background: rgba(21,32,57,0.96);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            margin: 0 0 10px;
+        }
+
+        .empty p {
+            color: #9eacc8;
+            margin-bottom: 22px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7786a4;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                margin: 8px auto;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="topbar">
+
+        <div class="welcome">
+            Welcome, {{ request.user.first_name|default:request.user.email }}
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Price Prediction</a>
+
+            <a href="{% url 'prediction_history' %}">My History</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+        <h1>My Prediction History</h1>
+        <p>
+            View your previously estimated house prices and
+            property details in one place.
+        </p>
+    </section>
+
+    {% if history %}
+
+        <section class="table-card">
+
+            <h2 class="table-heading">Your Previous Predictions</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>BHK</th>
+                            <th>Area (sq.ft.)</th>
+                            <th>Bathrooms</th>
+                            <th>Predicted Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                            <tr>
+                                <td>
+                                    {{ item.created_at|date:"d M Y, h:i A" }}
+                                </td>
+
+                                <td>{{ item.location }}</td>
+
+                                <td>{{ item.bhk }}</td>
+
+                                <td>{{ item.area_sqft }}</td>
+
+                                <td>{{ item.bathrooms|default:"-" }}</td>
+
+                                <td class="price">
+                                    ₹{{ item.predicted_price|floatformat:2 }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <section class="empty">
+
+            <div class="empty-icon">⌂</div>
+
+            <h3>No Predictions Yet</h3>
+
+            <p>
+                You haven't made any house price predictions.
+                Start estimating to see your history here.
+            </p>
+
+            <a href="{% url 'home' %}" class="back-button">
+                Make Your First Prediction →
+            </a>
+
+        </section>
+
+    {% endif %}
+
+    <footer class="footer">
+        Indian House Price Estimator · Your Personal Prediction History
+    </footer>
+
+</div>
+
+</body>
+</html>

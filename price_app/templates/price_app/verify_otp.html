@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | House Price Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #edf2ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75, transparent 40%),
+                radial-gradient(ellipse at 90% 85%, #40275f, transparent 38%),
+                #0b1224;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            text-align: center;
+            background: rgba(21,32,57,0.95);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #536dfe, #9865ef);
+            font-size: 26px;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            color: #9eacc8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .email {
+            color: #c2b5ff;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        input {
+            width: 100%;
+            margin-top: 25px;
+            padding: 17px 12px;
+            border: 1px solid #46577b;
+            border-radius: 11px;
+            background: #101b32;
+            color: white;
+            font-family: inherit;
+            font-size: 25px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 12px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8b78ff;
+            box-shadow: 0 0 0 3px rgba(139,120,255,0.15);
+        }
+
+        input::placeholder {
+            color: #52617d;
+        }
+
+        .verify-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .verify-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(112,100,255,0.25);
+        }
+
+        .messages {
+            color: #ffaaaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #86efac;
+        }
+
+        .resend {
+            margin-top: 18px;
+        }
+
+        .resend button {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #46577b;
+            border-radius: 10px;
+            background: transparent;
+            color: #c2b5ff;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .resend button:hover {
+            background: rgba(255,255,255,0.07);
+        }
+
+        .footer {
+            color: #7786a4;
+            font-size: 12px;
+            margin-top: 23px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 28px 22px;
+            }
+
+            input {
+                letter-spacing: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">✉</div>
+
+        <h2>Verify Your Email</h2>
+
+        <p class="subtitle">
+            We've sent a 6-digit verification code to
+        </p>
+
+        <p class="email">{{ email }}</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="otp"
+                placeholder="000000"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+                autofocus
+            >
+
+            <button type="submit" class="verify-button">
+                Verify & Continue →
+            </button>
+        </form>
+
+        <form method="POST" action="{% url 'resend_otp' %}" class="resend">
+            {% csrf_token %}
+
+            <button type="submit">
+                Resend Verification Code
+            </button>
+        </form>
+
+        <p class="footer">
+            The verification code expires after 5 minutes.
+            Check your spam folder if you cannot find the email.
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | House Price Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #edf2ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75, transparent 40%),
+                radial-gradient(ellipse at 90% 85%, #40275f, transparent 38%),
+                #0b1224;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 36px;
+            background: rgba(21,32,57,0.95);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #536dfe, #9865ef);
+            font-size: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 29px;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9eacc8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #dce5fa;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #354361;
+            border-radius: 10px;
+            background: #101b32;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8b78ff;
+            box-shadow: 0 0 0 3px rgba(139,120,255,0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 23px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(112,100,255,0.25);
+        }
+
+        .messages, .errorlist {
+            color: #ffaaaa;
+            font-size: 13px;
+            line-height: 1.5;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #9eacc8;
+            font-size: 13px;
+        }
+
+        a {
+            color: #a99aff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">⌂</div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join House Price Predictor and get started
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <label for="{{ form.first_name.id_for_label }}">
+                Full Name
+            </label>
+            {{ form.first_name }}
+            {{ form.first_name.errors }}
+
+            <label for="{{ form.email.id_for_label }}">
+                Email Address
+            </label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label for="{{ form.password1.id_for_label }}">
+                Password
+            </label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+
+            <label for="{{ form.password2.id_for_label }}">
+                Confirm Password
+            </label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+
+            <button type="submit">
+                Create Account →
+            </button>
+        </form>
+
+        <p class="footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian House Price Estimator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #eaf0ff;
+            background:
+                radial-gradient(ellipse at 10% 10%, #253c75 0%, transparent 38%),
+                radial-gradient(ellipse at 90% 85%, #40275f 0%, transparent 35%),
+                #0b1224;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 22px 55px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            backdrop-filter: blur(14px);
+            margin-bottom: 25px;
+        }
+
+        .welcome {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #dce6ff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        .logout-button {
+            background: #ef476f;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #d9365e;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 42px;
+            border-radius: 22px;
+            background: linear-gradient(125deg, #244b9b, #6543a5);
+            border: 1px solid rgba(255,255,255,0.16);
+            margin-bottom: 24px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            right: -75px;
+            top: -100px;
+            background: rgba(255,255,255,0.09);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(30px, 5vw, 43px);
+            margin: 0 0 12px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            color: #e0e8ff;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric {
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #edf2ff;
+            line-height: 1.6;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 17px;
+            color: white;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: rgba(21,32,57,0.94);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.22);
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            margin: 0 0 8px;
+            color: #ffffff;
+        }
+
+        .section-heading p {
+            color: #9eacc8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .form-section {
+            margin-bottom: 26px;
+        }
+
+        .form-section h3 {
+            font-size: 14px;
+            color: #a9b9ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 17px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: #dce5fa;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #354361;
+            border-radius: 10px;
+            background: #101b32;
+            color: #f2f5ff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #7786a4;
+        }
+
+        .field select option {
+            background: #101b32;
+            color: white;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #8b78ff;
+            box-shadow: 0 0 0 3px rgba(139,120,255,0.15);
+        }
+
+        .error {
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.35);
+            color: #ffb4b4;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #536dfe, #9865ef);
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(112,100,255,0.3);
+        }
+
+        .note {
+            color: #8291ad;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 17px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7e8ba6;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .wrap {
+                padding: 15px 12px 35px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 21px 17px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+    <nav class="topbar">
+
+        <div class="welcome">
+            {% if request.user.is_authenticated %}
+                Welcome,
+                {% if request.user.first_name %}
+                    {{ request.user.first_name }}
+                {% else %}
+                    {{ request.user.username }}
+                {% endif %}
+            {% else %}
+                Welcome, Guest
+            {% endif %}
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Price Prediction</a>
+
+            <a href="{% url 'prediction_history' %}">My History</a>
+
+            {% if request.user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-tag">SMART REAL ESTATE ESTIMATION</div>
+
+        <h1>Indian House Price Estimator</h1>
+
+        <p>
+            Discover estimated residential property prices across Indian
+            locations using machine learning. Enter your property details
+            to get an instant price estimate.
+        </p>
+
+        {% if metrics %}
+        <div class="metrics">
+
+            <div class="metric">
+                Model
+                <strong>{{ metrics.selected_model }}</strong>
+            </div>
+
+            <div class="metric">
+                Test R²
+                <strong>{{ metrics.test_r2|floatformat:3 }}</strong>
+            </div>
+
+            <div class="metric">
+                Test MAE
+                <strong>₹{{ metrics.test_mae_inr|floatformat:0 }}</strong>
+            </div>
+
+        </div>
+        {% endif %}
+
+    </section>
+
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>Property Details</h2>
+            <p>Enter the property information to estimate its market price.</p>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'predict' %}">
+            {% csrf_token %}
+
+            <div class="form-section">
+
+                <h3>Basic Property Information</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label>Location *</label>
+                        <select name="location" required>
+                            <option value="">Choose location</option>
+
+                            {% for item in locations %}
+                                <option value="{{ item }}"
+                                    {% if form_values.location == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Bedrooms (BHK) *</label>
+                        <input
+                            name="bhk"
+                            type="number"
+                            min="1"
+                            max="20"
+                            step="1"
+                            required
+                            value="{{ form_values.bhk|default:'2' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Area (sq ft) *</label>
+                        <input
+                            name="area_sqft"
+                            type="number"
+                            min="100"
+                            max="20000"
+                            step="1"
+                            required
+                            value="{{ form_values.area_sqft|default:'1000' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Bathrooms</label>
+                        <input
+                            name="bathrooms"
+                            type="number"
+                            min="1"
+                            max="30"
+                            value="{{ form_values.bathrooms|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Balconies</label>
+                        <input
+                            name="balconies"
+                            type="number"
+                            min="0"
+                            max="20"
+                            value="{{ form_values.balconies|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Parking Spaces</label>
+                        <input
+                            name="parking_spaces"
+                            type="number"
+                            min="0"
+                            max="30"
+                            value="{{ form_values.parking_spaces|default:'' }}"
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-section">
+
+                <h3>Building Information</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label>Floor Number</label>
+                        <input
+                            name="floor_number"
+                            type="number"
+                            min="-1"
+                            max="200"
+                            value="{{ form_values.floor_number|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Total Building Floors</label>
+                        <input
+                            name="total_floors"
+                            type="number"
+                            min="1"
+                            max="200"
+                            value="{{ form_values.total_floors|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Property Status</label>
+                        <select name="status">
+                            <option value="">Not specified</option>
+                            <option>Ready To Move</option>
+                            <option>Under Construction</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Transaction</label>
+                        <select name="transaction">
+                            <option value="">Not specified</option>
+                            <option>Resale</option>
+                            <option>New Property</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-section">
+
+                <h3>Additional Property Features</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label>Furnishing</label>
+                        <select name="furnishing">
+                            <option value="">Not specified</option>
+                            <option>Unfurnished</option>
+                            <option>Semi-Furnished</option>
+                            <option>Furnished</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Facing</label>
+                        <select name="facing">
+                            <option value="">Not specified</option>
+                            <option>East</option>
+                            <option>West</option>
+                            <option>North</option>
+                            <option>South</option>
+                            <option>North-East</option>
+                            <option>North-West</option>
+                            <option>South-East</option>
+                            <option>South-West</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Overlooking</label>
+                        <input
+                            name="overlooking"
+                            type="text"
+                            placeholder="Garden/Park, Main Road, Pool"
+                            value="{{ form_values.overlooking|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label>Ownership</label>
+                        <select name="ownership">
+                            <option value="">Not specified</option>
+                            <option>Freehold</option>
+                            <option>Leasehold</option>
+                            <option>Co-Operative Society</option>
+                            <option>Power Of Attorney</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Estimate Property Price →
+            </button>
+
+        </form>
+
+        <p class="note">
+            Predictions are displayed in Indian Rupees (INR).
+            Estimates are not certified property valuations.
+        </p>
+
+    </section>
+
+    <footer class="footer">
+        Indian House Price Estimator · Machine Learning Based Prediction
+    </footer>
+
+</main>
+
+</body>
+</html>
