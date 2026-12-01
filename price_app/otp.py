@@ -206,8 +206,11 @@ def send_otp_email(user, email, purpose):
         )
 
         response.raise_for_status()
+        print("BREVO STATUS:", response.status_code)
+        print("BREVO RESPONSE:", response.text)
 
-    except Exception:
+    except Exception as e:
+        print("BREVO EMAIL ERROR:", repr(e))
         otp_record.delete()
         raise
 
